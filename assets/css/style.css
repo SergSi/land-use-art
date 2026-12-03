@@ -1206,7 +1206,6 @@ figcaption {
 /* ====== Блок «Присоединяйтесь к Telegram» — тихий вариант ====== */
 .telegram-join {
   margin: 2rem auto;
-  max-width: 640px;
   text-align: center;
   /* без фона, рамки, тени — просто на фоне страницы */
 }

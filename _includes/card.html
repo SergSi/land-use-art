@@ -1,5 +1,9 @@
 <div class="head news-container">
     {% include head.html %}
+    {%- comment -%}
+      Куда открывать карточки с external_url: "_blank" — новая вкладка, "_self" — текущая.
+    {%- endcomment -%}
+    {% assign external_target = "_blank" %}
     <div class="tabs">
         {% assign currentDate = site.time | date: "%s" | plus: 0 %} <!-- Текущая дата в секундах -->
         {% assign monthsCount = site.new_materials_months | default: 1 %}
@@ -24,8 +28,9 @@
                 <div class="tab-content">
                     <div class="card-grid">
                         {% for post in recent_posts %}
+                            {%- assign card_href = post.external_url | default: post.url -%}
                             <div class="card">
-                                <a href="{{ post.url }}">
+                                <a href="{{ card_href }}"{% if post.external_url %} target="{{ external_target }}" rel="noopener noreferrer"{% endif %}>
                                     <div class="card-content">
                                         <p class="card-title">{{ post.title }}</p>
                                         {% if post.image %}
@@ -77,8 +82,9 @@
                     <div class="tab-content">
                         <div class="card-grid">
                             {% for post in group.items %}
-                                <div class="card">
-                                    <a href="{{ post.url }}">
+                                {%- assign card_href = post.external_url | default: post.url -%}
+                                <div class="card{% if post.external_url %} card-external{% endif %}">
+                                    <a href="{{ card_href }}"{% if post.external_url %} target="{{ external_target }}" rel="noopener noreferrer"{% endif %}>
                                         <div class="card-content">
                                             <p class="card-title">{{ post.title }}</p>
                                             {% if post.image %}
@@ -111,8 +117,9 @@
                 <div class="tab-content">
                     <div class="card-grid">
                         {% for post in misc_posts %}
-                            <div class="card">
-                                <a href="{{ post.url }}">
+                            {%- assign card_href = post.external_url | default: post.url -%}
+                            <div class="card{% if post.external_url %} card-external{% endif %}">
+                                <a href="{{ card_href }}"{% if post.external_url %} target="{{ external_target }}" rel="noopener noreferrer"{% endif %}>
                                     <div class="card-content">
                                         <h3 class="card-title">{{ post.title }}</h3>
                                         {% if post.image %}
