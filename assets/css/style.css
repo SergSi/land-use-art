@@ -75,6 +75,12 @@
   --kanban-badge-fg:  #4A3F35;
   --kanban-arrow:     #B8A48A;
   --kanban-stage-bg:  #E5D9C7;
+
+  --nav-h: 56px;
+  --tt-size: 44px;
+  --tt-bg: transparent;
+  --tt-fg: var(--a-color);
+  --tt-line: var(--rule-color);
 }
 
 /* Глобальные стили */
@@ -1314,3 +1320,54 @@ figcaption {
     width: 100%;
   }
 }
+
+
+/* ===== Стрелка «Наверх» (конец style.css) ===== */
+html {
+  scroll-padding-top: calc(var(--nav-h) + 12px);   /* scroll-behavior уже задан выше */
+}
+
+.to-top {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  width: var(--tt-size);
+  height: var(--tt-size);
+  border-radius: 50%;
+  border: 1px solid var(--tt-line);
+  background: var(--tt-bg);
+  color: var(--tt-fg);
+  box-shadow: 0 6px 20px rgba(74, 46, 26, .18);
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity .25s ease, transform .25s ease, visibility .25s;
+}
+.to-top:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+/* Прячем, только если JS жив: без скрипта стрелка остаётся доступной */
+.js .to-top { opacity: 0; visibility: hidden; transform: translateY(8px); }
+.js .to-top.is-visible { opacity: 1; visibility: visible; transform: none; }
+
+/* hover — ПОСЛЕ правил видимости, иначе transform: none его перебивает */
+.to-top:hover,
+.to-top.is-visible:hover { transform: translateY(-2px); }
+
+/* вариант «в потоке», по центру колонки (если где-то понадобится) */
+.to-top--inline {
+  position: static;
+  width: auto; height: auto;
+  margin: 2.5rem auto 1rem;
+  padding: .55rem 1.1rem;
+  border-radius: 999px;
+  display: inline-flex;
+  gap: .5rem;
+  font: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .to-top { transition: none; }
+}
+@media print { .to-top { display: none; } }

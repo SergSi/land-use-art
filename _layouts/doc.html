@@ -1,24 +1,25 @@
+<!-- doc.html -->
 <!DOCTYPE html>
 <html lang="ru">
-  {% include top.html %}  
   <head>
-    {% include header.html %} 
+    {% include header.html %}
     <link rel="stylesheet" href="/assets/css/doc.css">
   </head>
   <body>
     <main>
-      <div id="timeoutshort" class="news-container">    
-        {% include head.html %} 
-        <div  id="timeout" class="container shadow">                                 
+      <div id="timeoutshort" class="news-container">
+        {% include head.html %}
+        <div id="timeout" class="container shadow">
           {% include doc-head.html %}
           {% include doc-toc.html %}
-          {% include doc-content.html %} 
-        <br> <i>{% include date.html %}</i>
-        <br>{% include telegram-join.html %}
-      </div> 
-    </div>       
+          {% include doc-content.html %}
+          <br> <i>{% include date.html %}</i>
+          <br>{% include telegram-join.html %}
+          {% include to-top.html %}
+        </div>
+      </div>
     </main>
-    <footer>      
+    <footer>
       {% include foot.html %}
     </footer>
   </body>
